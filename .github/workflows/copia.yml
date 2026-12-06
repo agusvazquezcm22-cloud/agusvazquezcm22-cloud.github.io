@@ -1,0 +1,46 @@
+# Copia de la web de revisión de NXT Media en GitHub Pages (agusvazquezcm22-cloud.github.io).
+# En España las compañías de internet bloquean muchas direcciones de Cloudflare durante los
+# partidos de LaLiga; esta copia no pasa por Cloudflare. Corre sola cada vez que la Mac de Agus
+# publica (empuja ultima_publicacion.txt), y una vez por día solo si la copia quedó atrás.
+name: Copia de la web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Bajar la web de Cloudflare
+        id: copiar
+        env:
+          ORIGEN: https://nxt-revision.pages.dev
+          DESTINO: ${{ steps.pages.outputs.base_url }}
+          SOLO_SI_CAMBIO: ${{ github.event_name == 'schedule' }}
+        run: python3 copiar.py
+      - if: steps.copiar.outputs.cambio == 'si'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: publicar
+        if: steps.copiar.outputs.cambio == 'si'
+        uses: actions/deploy-pages@v4
