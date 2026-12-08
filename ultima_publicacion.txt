@@ -1,3 +1,3 @@
-a250570cec21
-2026-12-08 11:30
-Oficina NXT: el panel va adentro del servidor, detrás de la contraseña
+9245bccf24b2
+2026-12-08 11:33
+Oficina NXT: toda dirección de la oficina pasa por la contraseña
