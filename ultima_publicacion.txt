@@ -1,3 +1,3 @@
-c60a655a06ea
-2026-12-08 11:19
-Oficina NXT 3D en el panel, con contraseña solo para Agus y Naza
+a250570cec21
+2026-12-08 11:30
+Oficina NXT: el panel va adentro del servidor, detrás de la contraseña
