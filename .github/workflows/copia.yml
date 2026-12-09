@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+      url: ${{ steps.publicar.outputs.page_url || steps.publicar_otra_vez.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - id: pages
@@ -41,6 +41,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: sitio
+      # A veces GitHub todavía no ve el paquete recién subido («No artifacts named "github-pages"»;
+      # pasó el 8 y el 9/12): se espera un minuto y se publica otra vez.
       - id: publicar
         if: steps.copiar.outputs.cambio == 'si'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Esperar un minuto antes de reintentar
+        if: steps.copiar.outputs.cambio == 'si' && steps.publicar.outcome == 'failure'
+        run: sleep 60
+      - id: publicar_otra_vez
+        if: steps.copiar.outputs.cambio == 'si' && steps.publicar.outcome == 'failure'
         uses: actions/deploy-pages@v4
