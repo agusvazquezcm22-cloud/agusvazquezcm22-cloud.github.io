@@ -1,3 +1,3 @@
-9245bccf24b2
-2026-12-08 11:33
-Oficina NXT: toda dirección de la oficina pasa por la contraseña
+2403476c0054
+2026-12-09 00:41
+Izan Video 1 v06 (correcciones de Izan del 8/12)
